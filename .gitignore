@@ -9,3 +9,5 @@ dist-ssr
 !.env.example
 .DS_Store
 pnpm-debug.log*
+.server.pid
+server.log

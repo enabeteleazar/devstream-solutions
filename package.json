@@ -2,14 +2,14 @@
 {
   "name": "devstream-solutions",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0 --port 5183",
+    "dev": "vite --host 0.0.0.0 --port 5192",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "test": "vitest run",
-    "preview": "vite preview --host 0.0.0.0 --port 5183",
+    "preview": "vite preview --host 0.0.0.0 --port 5192",
     "start": "bash scripts/start.sh",
     "stop": "bash scripts/stop.sh"
   },

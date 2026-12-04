@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid content-start gap-3">
           <Logo />
           <p className="max-w-[36ch] text-[15px] text-muted">
-            {company.tagline}. Sites web, plateformes SaaS et applications web sur mesure.
+            {company.tagline}. Sites web, applications métier, plateformes SaaS et intégrations IA.
           </p>
         </div>
         <nav aria-label="Pied de page">

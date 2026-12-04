@@ -123,7 +123,7 @@ export const faq = [
   },
   {
     q: 'Pourrai-je modifier mon site moi-même ?',
-    a: 'Oui. Les textes, images et actualités peuvent être modifiés depuis une interface simple, sans connaissances techniques. Une prise en main est prévue à la livraison.',
+    a: 'Cela dépend du projet. Si vous devez modifier régulièrement vos contenus, nous pouvons prévoir une interface d’administration adaptée et une prise en main à la livraison.',
   },
   {
     q: 'Vous occupez-vous de l’hébergement et du nom de domaine ?',

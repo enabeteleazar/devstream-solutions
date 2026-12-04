@@ -22,7 +22,7 @@ export function Hero() {
               Démarrer un projet
               <ArrowRight size={17} aria-hidden="true" />
             </Button>
-            <Button href="#projets" variant="ghost">
+            <Button href="#projets" variant="ghost" className="!border-midnight-white/30 !text-midnight-white hover:!border-midnight-cyan">
               Voir nos projets
             </Button>
           </div>

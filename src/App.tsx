@@ -10,11 +10,16 @@ import { Products } from './pages/Products';
 import { About } from './pages/About';
 import { ContactPage } from './pages/ContactPage';
 import { Privacy } from './pages/Privacy';
+import { ServiceDetail } from './pages/ServiceDetail';
 import { NotFound } from './pages/NotFound';
 
 const routes: Record<string, () => JSX.Element> = {
   '': Home,
   '/services': Services,
+  '/services/site-web': ServiceDetail,
+  '/services/application-web': ServiceDetail,
+  '/services/plateforme-saas': ServiceDetail,
+  '/services/integration-ia': ServiceDetail,
   '/realisations': Projects,
   '/produits': Products,
   '/a-propos': About,

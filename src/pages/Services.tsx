@@ -1,7 +1,6 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { services } from '../content';
 import { Button } from '../components/Button';
-import { SectionIntro } from '../components/SectionIntro';
 
 const servicePaths: Record<string, string> = { sites: 'site-web', apps: 'application-web', saas: 'plateforme-saas', ia: 'integration-ia' };
 

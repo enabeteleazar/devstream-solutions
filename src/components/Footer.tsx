@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="bg-midnight text-midnight-white">
       <div className="container-site grid gap-10 py-12 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div className="grid content-start gap-3">
-          <Logo />
+          <Logo tone="light" />
           <p className="max-w-[36ch] text-[15px] text-midnight-mist">
             {company.tagline}. Sites web, applications métier, plateformes SaaS et intégrations IA.
           </p>

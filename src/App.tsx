@@ -4,11 +4,23 @@ import { Header } from './components/Header';
 import { company } from './content';
 import { Home } from './pages/Home';
 import { Legal } from './pages/Legal';
+import { Services } from './pages/Services';
+import { Projects } from './pages/Projects';
+import { Products } from './pages/Products';
+import { About } from './pages/About';
+import { ContactPage } from './pages/ContactPage';
+import { Privacy } from './pages/Privacy';
 import { NotFound } from './pages/NotFound';
 
 const routes: Record<string, () => JSX.Element> = {
   '': Home,
+  '/services': Services,
+  '/realisations': Projects,
+  '/produits': Products,
+  '/a-propos': About,
+  '/contact': ContactPage,
   '/mentions-legales': Legal,
+  '/confidentialite': Privacy,
 };
 
 // Met à jour la balise canonique et indique aux moteurs de ne pas indexer les pages introuvables.

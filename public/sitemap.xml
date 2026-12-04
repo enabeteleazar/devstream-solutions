@@ -2,12 +2,62 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://devstream-solutions.vercel.app/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://devstream-solutions.vercel.app/services</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://devstream-solutions.vercel.app/services/site-web</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://devstream-solutions.vercel.app/services/application-web</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://devstream-solutions.vercel.app/services/plateforme-saas</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://devstream-solutions.vercel.app/services/integration-ia</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://devstream-solutions.vercel.app/realisations</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://devstream-solutions.vercel.app/produits</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://devstream-solutions.vercel.app/a-propos</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://devstream-solutions.vercel.app/contact</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://devstream-solutions.vercel.app/mentions-legales</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://devstream-solutions.vercel.app/confidentialite</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.2</priority>
   </url>
 </urlset>

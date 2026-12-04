@@ -7,6 +7,11 @@
     color-scheme: light;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    --color-midnight: #101C2C;
+    --color-steel: #19334A;
+    --color-cyan: #16B8B0;
+    --color-mist: #E7F1F2;
+    --color-white: #FFFFFF;
   }
 
   html {
@@ -25,11 +30,11 @@
   }
 
   ::selection {
-    @apply bg-plum text-paper;
+    @apply bg-midnight-cyan text-midnight;
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-4 outline-plum;
+    @apply outline outline-2 outline-offset-4 outline-midnight-cyan;
   }
 }
 
@@ -43,7 +48,7 @@
   }
 
   .field {
-    @apply min-h-12 w-full rounded-xl border border-muted/40 bg-paper px-4 text-base text-ink transition placeholder:text-muted/70 focus:border-plum focus:outline-none focus:ring-4 focus:ring-plum/10;
+    @apply min-h-12 w-full rounded-xl border border-muted/40 bg-paper px-4 text-base text-ink transition placeholder:text-muted/70 focus:border-midnight-cyan focus:outline-none focus:ring-4 focus:ring-midnight-cyan/10;
   }
 }
 

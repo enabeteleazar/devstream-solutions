@@ -8,11 +8,21 @@ export default {
         serif: ['"Instrument Serif"', 'Georgia', 'Times New Roman', 'serif'],
       },
       colors: {
-        paper: '#fbfaf8',
-        ink: '#1d1a24',
-        muted: '#6a6474',
-        line: '#e7e2ea',
-        plum: { DEFAULT: '#6b1f55', soft: '#f3e9f0' },
+        // Identité Midnight Tech — tokens nommés par leur rôle pour garder
+        // les composants indépendants de la palette.
+        midnight: {
+          DEFAULT: '#101C2C',
+          steel: '#19334A',
+          cyan: '#16B8B0',
+          mist: '#E7F1F2',
+          white: '#FFFFFF',
+        },
+        paper: '#FFFFFF',
+        ink: '#101C2C',
+        muted: '#526777',
+        line: '#DCE7EA',
+        // Alias conservés pour ne pas casser les composants existants.
+        plum: { DEFAULT: '#16B8B0', soft: '#E7F1F2' },
       },
       maxWidth: { site: '76rem' },
     },

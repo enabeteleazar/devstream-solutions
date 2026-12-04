@@ -37,6 +37,10 @@ function usePageMeta(path: string, found: boolean) {
     const titles: Record<string, string> = {
       '/': 'Sites web, SaaS et applications sur mesure',
       '/services': 'Création de sites web, applications et intégration IA',
+      '/services/site-web': 'Création de site web professionnel',
+      '/services/application-web': 'Développement d’application web',
+      '/services/plateforme-saas': 'Création de plateforme SaaS',
+      '/services/integration-ia': 'Intégration IA et automatisation',
       '/realisations': 'Réalisations web et applications',
       '/produits': 'StackMonsters et NÉRONOS',
       '/a-propos': 'À propos du studio',

@@ -29,7 +29,7 @@ export function Header() {
           ))}
         </ul>
 
-        <Button href="/#contact" className="hidden md:inline-flex">
+        <Button href="/contact" className="hidden md:inline-flex">
           Nous écrire
         </Button>
 
@@ -48,7 +48,7 @@ export function Header() {
       {isOpen && (
         <div id="menu-mobile" className="border-t border-line bg-paper md:hidden">
           <ul className="container-site grid gap-1 py-4">
-            {[...navItems, { href: '/#contact', label: 'Contact' }].map((item) => (
+            {[...navItems, { href: '/contact', label: 'Contact' }].map((item) => (
               <li key={item.href}>
                 <a className="block rounded-xl px-3 py-3 text-lg hover:bg-plum-soft" href={item.href} onClick={() => setIsOpen(false)}>
                   {item.label}

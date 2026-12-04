@@ -3,6 +3,8 @@ import { services } from '../content';
 import { Button } from '../components/Button';
 import { SectionIntro } from '../components/SectionIntro';
 
+const servicePaths: Record<string, string> = { sites: 'site-web', apps: 'application-web', saas: 'plateforme-saas', ia: 'integration-ia' };
+
 export function Services() {
   return (
     <main id="contenu" tabIndex={-1}>
@@ -26,6 +28,9 @@ export function Services() {
               <ul className="grid gap-3 border-t border-line pt-5 text-[15px]">
                 {service.deliverables.map((item) => <li key={item} className="flex gap-2"><Check className="mt-1 size-4 shrink-0 text-plum" />{item}</li>)}
               </ul>
+              <a className="inline-flex items-center gap-2 self-start pt-2 text-sm font-medium text-plum hover:underline" href={'/services/' + servicePaths[service.id]}>
+                Découvrir cette expertise <ArrowRight size={16} />
+              </a>
             </article>
           ))}
         </div>

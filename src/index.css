@@ -30,7 +30,7 @@
   }
 
   ::selection {
-    @apply bg-midnight-cyan text-midnight-white;
+    @apply bg-midnight-cyan text-midnight;
   }
 
   :focus-visible {

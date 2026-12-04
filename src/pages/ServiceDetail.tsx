@@ -33,7 +33,8 @@ const details: Record<string, { intro: string; approach: string[]; outcome: stri
 };
 
 export function ServiceDetail() {
-  const slug = window.location.pathname.split('/').filter(Boolean).at(-1) ?? '';
+  const pathParts = window.location.pathname.split('/').filter(Boolean);
+  const slug = pathParts[pathParts.length - 1] ?? '';
   const service = services.find((item) => slugs[item.id] === slug);
   if (!service) return <main id="contenu" className="container-site py-20"><h1 className="font-serif text-4xl">Service introuvable</h1><a className="mt-6 inline-flex items-center gap-2 text-plum" href="/services"><ArrowLeft size={16} /> Tous les services</a></main>;
   const detail = details[service.id];

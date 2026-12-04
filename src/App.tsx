@@ -29,6 +29,21 @@ function usePageMeta(path: string, found: boolean) {
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) canonical.href = `${company.url}${path || '/'}`;
 
+    const titles: Record<string, string> = {
+      '/': 'Sites web, SaaS et applications sur mesure',
+      '/services': 'Création de sites web, applications et intégration IA',
+      '/realisations': 'Réalisations web et applications',
+      '/produits': 'StackMonsters et NÉRONOS',
+      '/a-propos': 'À propos du studio',
+      '/contact': 'Parlons de votre projet',
+      '/mentions-legales': 'Mentions légales',
+      '/confidentialite': 'Politique de confidentialité',
+    };
+    document.title = (titles[path || '/'] ?? 'Page') + ' | ' + company.name;
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (description) description.content = path === '/produits'
+      ? 'Découvrez StackMonsters et NÉRONOS, les produits et projets technologiques développés par DevStream Solutions.'
+      : 'DevStream Solutions conçoit des sites web, applications métier, plateformes SaaS et intégrations IA sur mesure.';
     if (!found) {
       document.title = `Page introuvable | ${company.name}`;
       const robots = document.createElement('meta');

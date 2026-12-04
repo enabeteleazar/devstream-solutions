@@ -27,6 +27,7 @@ export function Footer() {
             {company.email}
           </a>
           <p className="py-1">{company.area}</p>
+          <a className="inline-block py-1 hover:text-ink" href="/confidentialite">Confidentialité</a>
           <a className="inline-block py-1 hover:text-ink" href="/mentions-legales">
             Mentions légales
           </a>

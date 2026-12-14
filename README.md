@@ -6,7 +6,7 @@ En ligne : https://devstream-solutions.vercel.app (domaine `devstream-solutions.
 
 ## Stack
 
-React 18, TypeScript, Vite, Tailwind CSS, Lucide (icônes), Vitest. Hébergement Vercel avec une fonction serveur pour le formulaire de contact.
+React 19, TypeScript, Vite, Tailwind CSS, Lucide (icônes), Vitest. Hébergement Vercel avec une fonction serveur pour le formulaire de contact.
 
 ## Modifier le contenu
 

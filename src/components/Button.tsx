@@ -8,8 +8,8 @@ type ButtonProps = {
 };
 
 const variants = {
-  primary: 'bg-plum text-paper hover:bg-plum/90',
-  ghost: 'border border-line text-ink hover:border-ink/40',
+  primary: 'bg-midnight-cyan text-midnight hover:bg-midnight-cyan/90',
+  ghost: 'border border-line text-ink hover:border-midnight-steel/50',
 };
 
 export function Button({ href, children, variant = 'primary', className = '' }: ButtonProps) {
@@ -17,7 +17,7 @@ export function Button({ href, children, variant = 'primary', className = '' }: 
 
   return (
     <a
-      className={`inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-medium transition-colors ${variants[variant]} ${className}`}
+      className={`inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-semibold transition-colors ${variants[variant]} ${className}`}
       href={href}
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noreferrer' : undefined}

@@ -10,10 +10,10 @@ export const company = {
 };
 
 export const navItems = [
-  { href: '/#services', label: 'Savoir-faire' },
-  { href: '/#projets', label: 'Projets' },
-  { href: '/#methode', label: 'Méthode' },
-  { href: '/#faq', label: 'Questions' },
+  { href: '/services', label: 'Services' },
+  { href: '/realisations', label: 'Réalisations' },
+  { href: '/produits', label: 'Produits' },
+  { href: '/a-propos', label: 'À propos' },
 ];
 
 export type Service = {
@@ -45,6 +45,13 @@ export const services: Service[] = [
     title: 'Applications web',
     text: 'Des outils sur mesure pour vos équipes, qui remplacent les tableurs et se connectent à ceux que vous utilisez déjà.',
     deliverables: ['Outils internes et back-offices', 'Réservation, agenda, gestion de clients', 'Connexion à vos logiciels existants', 'Accès sécurisé par rôle'],
+  },
+  {
+    id: 'ia',
+    kicker: 'Automatiser intelligemment',
+    title: 'Intégration IA',
+    text: 'Des assistants et automatisations conçus pour s’intégrer à vos outils et simplifier des tâches concrètes, avec une place claire pour le contrôle humain.',
+    deliverables: ['Assistants IA adaptés à vos usages', 'Automatisation de tâches répétitives', 'Connexion à vos outils et API', 'Cadrage des accès et des données'],
   },
 ];
 
@@ -116,7 +123,7 @@ export const faq = [
   },
   {
     q: 'Pourrai-je modifier mon site moi-même ?',
-    a: 'Oui. Les textes, images et actualités peuvent être modifiés depuis une interface simple, sans connaissances techniques. Une prise en main est prévue à la livraison.',
+    a: 'Cela dépend du projet. Si vous devez modifier régulièrement vos contenus, nous pouvons prévoir une interface d’administration adaptée et une prise en main à la livraison.',
   },
   {
     q: 'Vous occupez-vous de l’hébergement et du nom de domaine ?',

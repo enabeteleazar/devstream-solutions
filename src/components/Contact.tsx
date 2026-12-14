@@ -124,6 +124,8 @@ export function Contact() {
           />
         </label>
 
+        <p className="text-xs text-muted">Les informations envoyées servent à répondre à votre demande. Consultez notre <a className="text-plum underline" href="/confidentialite">politique de confidentialité</a>.</p>
+
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted" role="status" aria-live="polite">
             {status === 'success' && 'Merci, votre message est bien envoyé. Nous vous répondons rapidement.'}

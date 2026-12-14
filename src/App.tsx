@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactElement } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { company } from './content';
@@ -6,7 +6,7 @@ import { Home } from './pages/Home';
 import { Legal } from './pages/Legal';
 import { NotFound } from './pages/NotFound';
 
-const routes: Record<string, () => JSX.Element> = {
+const routes: Record<string, () => ReactElement> = {
   '': Home,
   '/mentions-legales': Legal,
 };

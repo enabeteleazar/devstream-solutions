@@ -2,6 +2,7 @@ import { useEffect, type ReactElement } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { company } from './content';
+import { pageSeo } from './seo';
 import { Home } from './pages/Home';
 import { Legal } from './pages/Legal';
 import { Services } from './pages/Services';
@@ -28,44 +29,53 @@ const routes: Record<string, () => ReactElement> = {
   '/confidentialite': Privacy,
 };
 
-// Met à jour la balise canonique et indique aux moteurs de ne pas indexer les pages introuvables.
+function setMetaContent(selector: string, value: string) {
+  const element = document.querySelector<HTMLMetaElement>(selector);
+  if (element) element.content = value;
+}
+
+// Maintient les métadonnées lors du chargement d’une route ou d’une navigation.
 function usePageMeta(path: string, found: boolean) {
   useEffect(() => {
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical) canonical.href = `${company.url}${path || '/'}`;
+    const route = path || '/';
+    const seo = pageSeo[route as keyof typeof pageSeo] ?? pageSeo['/'];
+    const title = found ? `${seo.title} | ${company.name}` : `Page introuvable | ${company.name}`;
+    const description = found
+      ? seo.description
+      : 'La page demandée est introuvable sur le site DevStream Solutions.';
 
-    const titles: Record<string, string> = {
-      '/': 'Sites web, SaaS et applications sur mesure',
-      '/services': 'Création de sites web, applications et intégration IA',
-      '/services/site-web': 'Création de site web professionnel',
-      '/services/application-web': 'Développement d’application web',
-      '/services/plateforme-saas': 'Création de plateforme SaaS',
-      '/services/integration-ia': 'Intégration IA et automatisation',
-      '/realisations': 'Réalisations web et applications',
-      '/produits': 'StackMonsters et NÉRONOS',
-      '/a-propos': 'À propos du studio',
-      '/contact': 'Parlons de votre projet',
-      '/mentions-legales': 'Mentions légales',
-      '/confidentialite': 'Politique de confidentialité',
-    };
-    document.title = (titles[path || '/'] ?? 'Page') + ' | ' + company.name;
-    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (description) description.content = path === '/produits'
-      ? 'Découvrez StackMonsters et NÉRONOS, les produits et projets technologiques développés par DevStream Solutions.'
-      : 'DevStream Solutions conçoit des sites web, applications métier, plateformes SaaS et intégrations IA sur mesure.';
+    document.title = title;
+    setMetaContent('meta[name="description"]', description);
+    setMetaContent('meta[property="og:title"]', title);
+    setMetaContent('meta[property="og:description"]', description);
+    setMetaContent('meta[name="twitter:title"]', title);
+    setMetaContent('meta[name="twitter:description"]', description);
+
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const pageUrl = `${company.url}${route === '/' ? '/' : route}`;
+    if (found && canonical) {
+      canonical.href = pageUrl;
+      setMetaContent('meta[property="og:url"]', pageUrl);
+    } else {
+      canonical?.remove();
+      document.querySelector('meta[property="og:url"]')?.remove();
+    }
+
     if (!found) {
-      document.title = `Page introuvable | ${company.name}`;
-      const robots = document.createElement('meta');
+      const existingRobots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+      const robots = existingRobots ?? document.createElement('meta');
       robots.name = 'robots';
-      robots.content = 'noindex';
-      document.head.appendChild(robots);
-      return () => robots.remove();
+      robots.content = 'noindex, nofollow';
+      if (!existingRobots) document.head.appendChild(robots);
+      return () => {
+        if (!existingRobots) robots.remove();
+      };
     }
   }, [path, found]);
 }
 
 export function App() {
-  const path = window.location.pathname.replace(/\/+$/, '');
+  const path = window.location.pathname.replace(/\\/+$/, '');
   const Page = routes[path] ?? NotFound;
   usePageMeta(path, Page !== NotFound);
 

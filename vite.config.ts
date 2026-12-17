@@ -16,13 +16,13 @@ function escapeAttribute(value: string) {
 function setMeta(html: string, key: string, value: string, attribute = 'name') {
   const tag = `<meta ${attribute}="${key}" content="${escapeAttribute(value)}" />`;
   const pattern = new RegExp(`<meta\\s+${attribute}="${key}"[^>]*>`, 'i');
-  return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', `    ${tag}\\n  </head>`);
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', `    ${tag}\n  </head>`);
 }
 
 function setCanonical(html: string, url: string) {
   const tag = `<link rel="canonical" href="${escapeAttribute(url)}" />`;
-  const pattern = /<link\\s+rel="canonical"[^>]*>/i;
-  return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', `    ${tag}\\n  </head>`);
+  const pattern = /<link\s+rel="canonical"[^>]*>/i;
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', `    ${tag}\n  </head>`);
 }
 
 function routeSeoPlugin(): Plugin {
@@ -32,12 +32,12 @@ function routeSeoPlugin(): Plugin {
     async writeBundle(outputOptions) {
       const outDir = resolve(outputOptions.dir ?? 'dist');
       const template = await readFile(resolve(outDir, 'index.html'), 'utf8');
-      const baseUrl = company.url.replace(/\\/+$/, '');
+      const baseUrl = company.url.replace(/\/+$/, '');
 
       for (const [route, seo] of Object.entries(pageSeo)) {
         const title = `${seo.title} | ${company.name}`;
         const url = `${baseUrl}${route === '/' ? '/' : route}`;
-        let html = template.replace(/<title>[\\s\\S]*?<\\/title>/i, `<title>${escapeAttribute(title)}</title>`);
+        let html = template.replace(/<title>[\s\S]*?\</title>/i, `<title>${escapeAttribute(title)}</title>`);
         html = setMeta(html, 'description', seo.description);
         html = setMeta(html, 'og:title', title, 'property');
         html = setMeta(html, 'og:description', seo.description, 'property');
@@ -60,7 +60,7 @@ function routeSeoPlugin(): Plugin {
         }).replaceAll('<', '\\u003c');
         html = html.replace(
           '</head>',
-          `    <script type="application/ld+json" data-page-seo>${pageSchema}</script>\\n  </head>`,
+          `    <script type="application/ld+json" data-page-seo>${pageSchema}</script>\n  </head>`,
         );
 
         const relativePath = route === '/' ? 'index.html' : `${route.slice(1)}/index.html`;

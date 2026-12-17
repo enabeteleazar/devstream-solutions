@@ -2,8 +2,11 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { company } from './src/content';
-import { pageSeo } from './src/seo';
+
+type SeoMetadata = {
+  site: { name: string; url: string };
+  pages: Record<string, { title: string; description: string }>;
+};
 
 function escapeAttribute(value: string) {
   return value
@@ -32,10 +35,12 @@ function routeSeoPlugin(): Plugin {
     async writeBundle(outputOptions) {
       const outDir = resolve(outputOptions.dir ?? 'dist');
       const template = await readFile(resolve(outDir, 'index.html'), 'utf8');
-      const baseUrl = company.url.replace(/\/+$/, '');
+      const seoMetadata = JSON.parse(await readFile(resolve(process.cwd(), 'seo-pages.json'), 'utf8')) as SeoMetadata;
+      const { site, pages } = seoMetadata;
+      const baseUrl = site.url.replace(/\/+$/, '');
 
-      for (const [route, seo] of Object.entries(pageSeo)) {
-        const title = `${seo.title} | ${company.name}`;
+      for (const [route, seo] of Object.entries(pages)) {
+        const title = `${seo.title} | ${site.name}`;
         const url = `${baseUrl}${route === '/' ? '/' : route}`;
         let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttribute(title)}</title>`);
         html = setMeta(html, 'description', seo.description);
@@ -54,7 +59,7 @@ function routeSeoPlugin(): Plugin {
           url,
           isPartOf: {
             '@type': 'WebSite',
-            name: company.name,
+            name: site.name,
             url: `${baseUrl}/`,
           },
         }).replaceAll('<', '\\u003c');

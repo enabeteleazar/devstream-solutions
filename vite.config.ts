@@ -37,7 +37,7 @@ function routeSeoPlugin(): Plugin {
       for (const [route, seo] of Object.entries(pageSeo)) {
         const title = `${seo.title} | ${company.name}`;
         const url = `${baseUrl}${route === '/' ? '/' : route}`;
-        let html = template.replace(/<title>[\s\S]*?\/title>/i, `<title>${escapeAttribute(title)}</title>`);
+        let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttribute(title)}</title>`);
         html = setMeta(html, 'description', seo.description);
         html = setMeta(html, 'og:title', title, 'property');
         html = setMeta(html, 'og:description', seo.description, 'property');

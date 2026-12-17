@@ -19,13 +19,12 @@ const sections = [
   {
     title: 'Données personnelles',
     lines: [
-      'Les informations envoyées via le formulaire de contact (nom, e-mail, entreprise, message) servent uniquement à répondre à votre demande. Elles sont transmises par e-mail et ne sont ni revendues ni utilisées à des fins publicitaires.',
-      `Conformément au RGPD, vous pouvez demander l’accès, la rectification ou la suppression de vos données en écrivant à ${company.email}.`,
+      'Le formulaire de contact recueille le nom, l’adresse e-mail, l’entreprise (facultative), le type de projet et le message afin de répondre à la demande. Les détails sur les destinataires, la conservation et l’exercice des droits figurent dans la politique de confidentialité.',
     ],
   },
   {
     title: 'Cookies',
-    lines: ['Ce site n’utilise pas de cookies publicitaires ni d’outil de suivi.'],
+    lines: ['Le site n’intègre pas de cookies publicitaires ni d’outil de mesure d’audience.'],
   },
   {
     title: 'Propriété intellectuelle',
@@ -46,6 +45,9 @@ export function Legal() {
                 {line}
               </p>
             ))}
+            {section.title === 'Données personnelles' && (
+              <a className="text-plum underline" href="/confidentialite">Lire la politique de confidentialité</a>
+            )}
           </section>
         ))}
       </div>

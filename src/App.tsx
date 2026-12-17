@@ -1,8 +1,7 @@
 import { useEffect, type ReactElement } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { company } from './content';
-import { pageSeo } from './seo';
+import seoMetadata from '../seo-pages.json';
 import { Home } from './pages/Home';
 import { Legal } from './pages/Legal';
 import { Services } from './pages/Services';
@@ -38,8 +37,8 @@ function setMetaContent(selector: string, value: string) {
 function usePageMeta(path: string, found: boolean) {
   useEffect(() => {
     const route = path || '/';
-    const seo = pageSeo[route as keyof typeof pageSeo] ?? pageSeo['/'];
-    const title = found ? `${seo.title} | ${company.name}` : `Page introuvable | ${company.name}`;
+    const seo = seoMetadata.pages[route as keyof typeof seoMetadata.pages] ?? seoMetadata.pages['/'];
+    const title = found ? `${seo.title} | ${seoMetadata.site.name}` : `Page introuvable | ${seoMetadata.site.name}`;
     const description = found
       ? seo.description
       : 'La page demandée est introuvable sur le site DevStream Solutions.';
@@ -52,7 +51,7 @@ function usePageMeta(path: string, found: boolean) {
     setMetaContent('meta[name="twitter:description"]', description);
 
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const pageUrl = `${company.url}${route === '/' ? '/' : route}`;
+    const pageUrl = `${seoMetadata.site.url}${route === '/' ? '/' : route}`;
     if (found && canonical) {
       canonical.href = pageUrl;
       setMetaContent('meta[property="og:url"]', pageUrl);

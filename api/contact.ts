@@ -1,9 +1,10 @@
 export const config = { runtime: 'edge' };
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+const projectTypes = ['Site web', 'Plateforme SaaS', 'Application web', 'Refonte d’un site existant', 'Autre'];
 const limits = { name: 100, email: 200, company: 150, projectType: 60, message: 5000 };
 
-type Payload = Partial<Record<keyof typeof limits | 'website', unknown>>;
+type Payload = Partial<Record<keyof typeof limits | 'website', unknown>> & { elapsedMs?: unknown };
 
 function clean(value: unknown, max: number) {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
@@ -14,24 +15,38 @@ export default async function handler(request: Request) {
     return Response.json({ error: 'Méthode non autorisée' }, { status: 405 });
   }
 
+  const declaredLength = Number(request.headers.get('content-length') ?? 0);
+  if (declaredLength > 12_000) {
+    return Response.json({ error: 'Requête trop volumineuse' }, { status: 413 });
+  }
+
   let body: Payload;
   try {
-    body = (await request.json()) as Payload;
+    const raw = await request.text();
+    if (raw.length > 12_000) {
+      return Response.json({ error: 'Requête trop volumineuse' }, { status: 413 });
+    }
+    body = JSON.parse(raw) as Payload;
   } catch {
     return Response.json({ error: 'Requête invalide' }, { status: 400 });
   }
 
-  // Champ piège : rempli uniquement par les robots.
-  if (body.website) return Response.json({ ok: true });
+  // Champ piège et délai minimal : les robots sont ignorés sans révéler le filtre.
+  if (body.website || (typeof body.elapsedMs === 'number' && body.elapsedMs < 2500)) {
+    return Response.json({ ok: true });
+  }
+  if (typeof body.elapsedMs !== 'number' || body.elapsedMs > 30 * 60 * 1000) {
+    return Response.json({ error: 'Merci de recharger le formulaire avant de l’envoyer' }, { status: 400 });
+  }
 
-  const name = clean(body.name, limits.name).replace(/[\r\n]+/g, ' ');
+  const name = clean(body.name, limits.name).replace(/[\\r\\n]+/g, ' ');
   const email = clean(body.email, limits.email);
   const company = clean(body.company, limits.company);
   const projectType = clean(body.projectType, limits.projectType);
   const message = clean(body.message, limits.message);
 
-  if (!name || !emailPattern.test(email) || message.length < 10) {
-    return Response.json({ error: 'Merci de vérifier votre nom, votre e-mail et votre message' }, { status: 400 });
+  if (!name || !emailPattern.test(email) || message.length < 10 || !projectTypes.includes(projectType)) {
+    return Response.json({ error: 'Merci de vérifier les informations saisies' }, { status: 400 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -48,8 +63,8 @@ export default async function handler(request: Request) {
       from,
       to: [to],
       reply_to: email,
-      subject: `Nouveau projet (${projectType || 'non précisé'}) : ${name}`,
-      text: [`Nom : ${name}`, `E-mail : ${email}`, `Entreprise : ${company || '-'}`, `Type de projet : ${projectType || '-'}`, '', message].join('\n'),
+      subject: `Nouveau projet (${projectType}) : ${name}`,
+      text: [`Nom : ${name}`, `E-mail : ${email}`, `Entreprise : ${company || '-'}`, `Type de projet : ${projectType}`, '', message].join('\\n'),
     }),
   });
 

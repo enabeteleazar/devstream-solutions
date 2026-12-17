@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import type { ReactElement } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { company } from './content';
@@ -13,7 +14,7 @@ import { Privacy } from './pages/Privacy';
 import { ServiceDetail } from './pages/ServiceDetail';
 import { NotFound } from './pages/NotFound';
 
-const routes: Record<string, () => JSX.Element> = {
+const routes: Record<string, () => ReactElement> = {
   '': Home,
   '/services': Services,
   '/services/site-web': ServiceDetail,
@@ -65,7 +66,7 @@ function usePageMeta(path: string, found: boolean) {
 }
 
 export function App() {
-  const path = window.location.pathname.replace(/\/+$/, '');
+  const path = window.location.pathname.replace(/\\/+$/, '');
   const Page = routes[path] ?? NotFound;
   usePageMeta(path, Page !== NotFound);
 

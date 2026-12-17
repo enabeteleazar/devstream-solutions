@@ -1,5 +1,5 @@
 import { ArrowRight, Copy } from 'lucide-react';
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useRef, useState } from 'react';
 import { company, projectTypes } from '../content';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
@@ -11,6 +11,7 @@ export function Contact() {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
+  const openedAt = useRef(Date.now());
 
   const update = (field: keyof typeof emptyForm) => (event: { target: { value: string } }) =>
     setForm((state) => ({ ...state, [field]: event.target.value }));
@@ -23,7 +24,7 @@ export function Contact() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, elapsedMs: Date.now() - openedAt.current }),
       });
       if (!response.ok) {
         const data = (await response.json().catch(() => null)) as { error?: string } | null;

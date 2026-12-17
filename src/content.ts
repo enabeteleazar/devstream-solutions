@@ -1,10 +1,12 @@
 // Tout le texte du site est ici : modifiez ce fichier pour mettre à jour le contenu.
 
+import seoMetadata from '../seo-pages.json';
+
 export const company = {
-  name: 'DevStream Solutions',
+  name: seoMetadata.site.name,
   tagline: 'Studio de développement web',
   email: 'eleazar.nabet@outlook.com',
-  url: 'https://devstream-solutions.vercel.app',
+  url: seoMetadata.site.url,
   founder: 'Eléazar Nabet',
   area: 'France · à distance',
 };

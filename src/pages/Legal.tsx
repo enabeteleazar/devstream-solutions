@@ -1,7 +1,5 @@
-import { useEffect } from 'react';
 import { company } from '../content';
 
-// Les éléments entre crochets sont à compléter avec les informations officielles de l'entreprise.
 const sections = [
   {
     title: 'Éditeur du site',
@@ -36,10 +34,6 @@ const sections = [
 ];
 
 export function Legal() {
-  useEffect(() => {
-    document.title = `Mentions légales | ${company.name}`;
-  }, []);
-
   return (
     <main id="contenu" tabIndex={-1} className="container-site grid gap-12 py-16 lg:py-24">
       <h1 className="font-serif text-5xl tracking-tight sm:text-6xl">Mentions légales</h1>

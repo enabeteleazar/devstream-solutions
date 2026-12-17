@@ -75,7 +75,7 @@ function usePageMeta(path: string, found: boolean) {
 }
 
 export function App() {
-  const path = window.location.pathname.replace(/\\/+$/, '');
+  const path = window.location.pathname.replace(/\/+$/, '');
   const Page = routes[path] ?? NotFound;
   usePageMeta(path, Page !== NotFound);
 

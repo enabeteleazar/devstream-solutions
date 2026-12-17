@@ -7,9 +7,9 @@ const sections = [
     title: 'Éditeur du site',
     lines: [
       company.name,
-      'Forme juridique : [à compléter]',
-      'SIRET : [à compléter]',
-      'Adresse : [à compléter]',
+      'Forme juridique : Entrepreneur individuel',
+      'SIRET : 80371507700027',
+      'Adresse : 53 Rue de la Paix, 10000 Troyes',
       `Responsable de la publication : ${company.founder}`,
       `Contact : ${company.email}`,
     ],

@@ -31,6 +31,7 @@ export function Contact() {
         throw new Error(data?.error ?? 'Envoi impossible');
       }
       setStatus('success');
+      openedAt.current = Date.now();
       setForm(emptyForm);
     } catch (caught) {
       setStatus('error');

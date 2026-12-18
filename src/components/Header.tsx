@@ -6,20 +6,21 @@ import { Logo } from './Logo';
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isLight, setIsLight] = useState(false);
+  const [isLight, setIsLight] = useState(() => document.documentElement.dataset.theme === 'light');
 
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem('ds-theme');
-    const light = savedTheme === 'light';
-    setIsLight(light);
-    document.documentElement.dataset.theme = light ? 'light' : 'dark';
+    setIsLight(document.documentElement.dataset.theme === 'light');
   }, []);
 
   const toggleTheme = () => {
     const nextIsLight = !isLight;
     setIsLight(nextIsLight);
     document.documentElement.dataset.theme = nextIsLight ? 'light' : 'dark';
-    window.localStorage.setItem('ds-theme', nextIsLight ? 'light' : 'dark');
+    try {
+      window.localStorage.setItem('ds-theme', nextIsLight ? 'light' : 'dark');
+    } catch {
+      // The selected theme remains active for the current page if storage is unavailable.
+    }
   };
 
   useEffect(() => {
@@ -47,7 +48,6 @@ export function Header() {
         <div className="ml-auto flex items-center gap-2">
           <button
             className="ds-theme-switch"
-            style={{ width: 40, minWidth: 40, padding: 0 }}
             type="button"
             onClick={toggleTheme}
             aria-label={isLight ? 'Activer le thème nuit' : 'Activer le thème clair'}

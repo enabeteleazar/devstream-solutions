@@ -3,12 +3,12 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    --color-midnight: #101C2C;
+    --color-midnight: #080d19;
     --color-steel: #19334A;
-    --color-cyan: #16B8B0;
+    --color-cyan: #20d8ef;
     --color-mist: #E7F1F2;
     --color-white: #FFFFFF;
   }
@@ -62,4 +62,58 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+
+/* Site-wide Midnight Tech design tokens */
+:root {
+  color-scheme: dark;
+  --site-bg: #080d19;
+  --site-text: #edf4ff;
+  --site-muted: #93a3ba;
+  --site-line: rgba(159, 190, 224, .16);
+  --site-accent: #20d8ef;
+  --site-accent-strong: #75cfff;
+  --site-accent-soft: rgba(32, 216, 239, .10);
+  --site-surface: #0e1728;
+  --site-surface-raised: #111e32;
+  --site-input: #0b1423;
+  --site-footer-bg: #060b15;
+  --site-footer-text: #edf4ff;
+  --site-footer-muted: #a7b8cf;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --site-bg: #f3f7fc;
+  --site-text: #14243b;
+  --site-muted: #5e7089;
+  --site-line: rgba(31, 57, 91, .16);
+  --site-accent: #087fba;
+  --site-accent-strong: #17618f;
+  --site-accent-soft: #e2f1f8;
+  --site-surface: #ffffff;
+  --site-surface-raised: #eaf1f8;
+  --site-input: #ffffff;
+}
+body { background: var(--site-bg); color: var(--site-text); transition: background-color .25s ease, color .25s ease; }
+main:not(.home-design) { min-height: 55vh; background: var(--site-bg); color: var(--site-text); }
+main:not(.home-design) article:not(.bg-plum-soft) { background-color: var(--site-surface); border-color: var(--site-line); }
+main:not(.home-design) section.bg-plum-soft { background: var(--site-surface-raised); }
+main:not(.home-design) h1, main:not(.home-design) h2, main:not(.home-design) h3 { color: var(--site-text); }
+main:not(.home-design) a:not(.ds-button) { transition: color .2s ease, border-color .2s ease; }
+main:not(.home-design) input, main:not(.home-design) textarea, main:not(.home-design) select { background-color: var(--site-input); color: var(--site-text); border-color: var(--site-line); }
+main:not(.home-design) input::placeholder, main:not(.home-design) textarea::placeholder { color: var(--site-muted); }
+main:not(.home-design) option { background: var(--site-surface); color: var(--site-text); }
+header { background-color: color-mix(in srgb, var(--site-bg) 92%, transparent) !important; border-color: var(--site-line) !important; color: var(--site-text); }
+header nav > ul, header nav > div { color: var(--site-muted); }
+header nav a:hover, header nav button { color: var(--site-text); }
+#menu-mobile { background: var(--site-surface); border-color: var(--site-line); }
+#menu-mobile a { color: var(--site-text); }
+footer { background: var(--site-footer-bg); color: var(--site-footer-text); }
+.ds-theme-switch { color: var(--site-text); border-color: var(--site-line); background: var(--site-surface); }
+.ds-theme-switch svg { color: var(--site-accent); }
+:focus-visible { outline-color: var(--site-accent); }
+::selection { background: var(--site-accent); color: #06111f; }
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
 }

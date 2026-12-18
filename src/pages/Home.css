@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 .home-design {
   --ds-bg: #080d19;
   --ds-panel: #0e1728;
@@ -11,7 +9,7 @@
   --ds-cyan: #20d8ef;
   background: var(--ds-bg);
   color: var(--ds-text);
-  font-family: 'Manrope', Geist, sans-serif;
+  font-family: Geist, ui-sans-serif, sans-serif;
   overflow: clip;
 }
 .home-design * { box-sizing: border-box; }
@@ -24,7 +22,7 @@
 .ds-glow-two { background: #00c9e8; bottom: -34%; left: 34%; opacity: .1; }
 .ds-hero-layout { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 30px; padding-top: 95px; padding-bottom: 90px; }
 .ds-hero-copy { position: relative; z-index: 2; }
-.ds-kicker, .ds-section-label, .ds-hero-index, .ds-trust-inner > span, .ds-trust-inner > b, .ds-project-meta, .ds-architecture-head, .ds-architecture-foot, .ds-agent-foot, .ds-agent-chat .ds-chat-date, .ds-bottom-note { font-family: 'DM Mono', monospace; letter-spacing: .12em; font-size: 10px; }
+.ds-kicker, .ds-section-label, .ds-hero-index, .ds-trust-inner > span, .ds-trust-inner > b, .ds-project-meta, .ds-architecture-head, .ds-architecture-foot, .ds-agent-foot, .ds-agent-chat .ds-chat-date, .ds-bottom-note { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; font-size: 10px; }
 .ds-kicker { display: flex; align-items: center; gap: 12px; color: #a7bddb; font-size: 10px; }
 .ds-kicker-dot, .ds-live i, .ds-pulse, .ds-agent-head small i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ds-cyan); box-shadow: 0 0 14px rgba(32,216,239,.8); }
 .ds-kicker-line { width: 42px; height: 1px; background: rgba(32,216,239,.5); }
@@ -95,7 +93,7 @@
 .ds-project-art:before { content: ''; position: absolute; inset: 0; opacity: .2; background-image: linear-gradient(rgba(120,170,230,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,230,.12) 1px,transparent 1px); background-size: 30px 30px; }
 .ds-project-window { position: relative; z-index: 1; width: min(82%,430px); min-height: 275px; overflow: hidden; border: 1px solid rgba(150,194,255,.25); border-radius: 10px; background: linear-gradient(145deg,#111f39,#080e1a); box-shadow: 0 25px 65px rgba(0,0,0,.45); transform: perspective(900px) rotateY(-7deg) rotateX(3deg); }
 .ds-window-bar { height: 30px; display: flex; align-items: center; gap: 5px; padding: 0 11px; border-bottom: 1px solid rgba(255,255,255,.08); }
-.ds-window-bar i { width: 5px; height: 5px; border-radius: 50%; background: #57718f; }.ds-window-bar span { margin-left: auto; color: #6e819c; font: 8px 'DM Mono',monospace; }
+.ds-window-bar i { width: 5px; height: 5px; border-radius: 50%; background: #57718f; }.ds-window-bar span { margin-left: auto; color: #6e819c; font: 8px ui-monospace, SFMono-Regular, Menlo, monospace; }
 .ds-monster-mark { position: absolute; top: 49px; left: 24px; color: #c9ff5b; font-size: 14px; font-weight: 900; letter-spacing: -.1em; }.ds-monster-mark span { font-size: 7px; vertical-align: top; }
 .ds-project-ui { display: grid; justify-items: center; padding: 60px 20px 20px; }
 .ds-project-ui b { font-size: clamp(19px,3vw,31px); font-weight: 900; letter-spacing: -.07em; line-height: 1.05; }
@@ -186,7 +184,7 @@
 .ds-faq .ds-section-heading { margin-bottom: 35px; }
 .ds-faq-list { max-width: 760px; margin-left: auto; border-top: 1px solid var(--ds-line); }
 .ds-faq-item { border-bottom: 1px solid var(--ds-line); }
-.ds-faq-item button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 21px 0; border: 0; background: none; color: #e3edf9; text-align: left; font: 600 14px 'Manrope',sans-serif; cursor: pointer; }
+.ds-faq-item button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 21px 0; border: 0; background: none; color: #e3edf9; text-align: left; font: 600 14px Geist, sans-serif; cursor: pointer; }
 .ds-faq-item button i { display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid var(--ds-line); border-radius: 50%; color: var(--ds-cyan); font: 16px 'Manrope',sans-serif; font-style: normal; }
 .ds-faq-item p { max-width: 650px; margin: -2px 40px 22px 0; color: var(--ds-muted); font-size: 12px; line-height: 1.85; }
 .ds-contact-intro { padding: 0 0 75px; background: #0a1220; }

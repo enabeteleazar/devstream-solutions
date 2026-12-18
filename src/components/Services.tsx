@@ -5,12 +5,12 @@ import { SectionIntro } from './SectionIntro';
 export function Services() {
   return (
     <section id="services" className="container-site grid gap-12 py-16 lg:py-24" aria-labelledby="services-titre">
-      <SectionIntro id="services-titre" eyebrow="Savoir-faire" title="Trois métiers, une même exigence.">
+      <SectionIntro id="services-titre" eyebrow="Savoir-faire" title="Quatre expertises, une même exigence.">
         Que vous ayez besoin d’être visible, de lancer un produit ou d’outiller vos équipes, nous prenons en charge le
         projet de bout en bout.
       </SectionIntro>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {services.map((service) => (
           <article key={service.id} className="flex flex-col gap-4 rounded-3xl bg-plum-soft p-7 sm:p-8">
             <p className="font-serif text-xl italic text-plum">{service.kicker}</p>

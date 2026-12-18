@@ -1,5 +1,5 @@
 import { ArrowRight, Copy } from 'lucide-react';
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { company, projectTypes } from '../content';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
@@ -11,6 +11,11 @@ export function Contact() {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
+  const openedAt = useRef<number | null>(null);
+
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   const update = (field: keyof typeof emptyForm) => (event: { target: { value: string } }) =>
     setForm((state) => ({ ...state, [field]: event.target.value }));
@@ -23,13 +28,14 @@ export function Contact() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, elapsedMs: openedAt.current === null ? 0 : Date.now() - openedAt.current }),
       });
       if (!response.ok) {
         const data = (await response.json().catch(() => null)) as { error?: string } | null;
         throw new Error(data?.error ?? 'Envoi impossible');
       }
       setStatus('success');
+      openedAt.current = Date.now();
       setForm(emptyForm);
     } catch (caught) {
       setStatus('error');
@@ -123,6 +129,8 @@ export function Contact() {
             onChange={update('message')}
           />
         </label>
+
+        <p className="text-xs text-muted">Les informations envoyées servent à répondre à votre demande. Consultez notre <a className="text-plum underline" href="/confidentialite">politique de confidentialité</a>.</p>
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted" role="status" aria-live="polite">

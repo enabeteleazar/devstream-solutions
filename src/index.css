@@ -117,3 +117,10 @@ footer { background: var(--site-footer-bg); color: var(--site-footer-text); }
 @media (prefers-reduced-motion: reduce) {
   body { transition: none; }
 }
+
+
+main:not(.home-design) h1 em,
+main:not(.home-design) h2 em,
+main:not(.home-design) h3 em { color: var(--site-accent); }
+main:not(.home-design) .eyebrow { color: var(--site-accent); }
+main:not(.home-design) article.bg-plum-soft { color: var(--site-text); }

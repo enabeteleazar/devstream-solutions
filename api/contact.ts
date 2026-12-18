@@ -9,32 +9,56 @@ const limits = { name: 100, email: 200, company: 150, projectType: 60, message: 
 
 type Payload = Partial<Record<keyof typeof limits | 'website', unknown>> & { elapsedMs?: unknown };
 
-// Best-effort per-isolate throttling. For a strict global limit, configure a shared
-// Redis/Upstash store or Vercel Firewall rate limiting across serverless instances.
-const requests = new Map<string, number[]>();
-const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_WINDOW_SECONDS = 10 * 60;
 const RATE_MAX = 5;
+
+async function hashIp(ip: string) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+async function isRateLimited(ip: string) {
+  const redisUrl = process.env.UPSTASH_REDIS_REST_URL?.replace(/\/+$/, '');
+  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+  // Fail closed: never silently fall back to per-isolate memory throttling.
+  if (!redisUrl || !redisToken) {
+    throw new Error('Rate limiting partagé non configuré');
+  }
+
+  const key = `devstream:contact:rate-limit:${await hashIp(ip)}`;
+  const script = [
+    "local count = redis.call('INCR', KEYS[1])",
+    "if count == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end",
+    "local ttl = redis.call('TTL', KEYS[1])",
+    "return {count, ttl}",
+  ].join('\n');
+
+  const response = await fetch(redisUrl, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${redisToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(['EVAL', script, '1', key, String(RATE_WINDOW_SECONDS)]),
+  });
+
+  if (!response.ok) throw new Error(`Upstash HTTP ${response.status}`);
+
+  const result = (await response.json()) as {
+    result?: [number, number];
+    error?: string;
+  };
+  if (result.error || !Array.isArray(result.result) || result.result.length < 2) {
+    throw new Error(result.error ?? 'Réponse Upstash invalide');
+  }
+
+  const [count, ttl] = result.result;
+  return { limited: count > RATE_MAX, retryAfter: Math.max(1, ttl) };
+}
 
 function clean(value: unknown, max: number) {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
-}
-
-function isRateLimited(ip: string, now: number) {
-  const recent = (requests.get(ip) ?? []).filter((timestamp) => now - timestamp < RATE_WINDOW_MS);
-  if (recent.length >= RATE_MAX) {
-    requests.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  requests.set(ip, recent);
-
-  // Bound memory use in long-lived isolates.
-  if (requests.size > 1000) {
-    for (const [key, timestamps] of requests) {
-      if (timestamps.every((timestamp) => now - timestamp >= RATE_WINDOW_MS)) requests.delete(key);
-    }
-  }
-  return false;
 }
 
 export default async function handler(request: Request) {
@@ -71,15 +95,6 @@ export default async function handler(request: Request) {
     return Response.json({ error: 'Merci de recharger le formulaire avant de l’envoyer' }, { status: 400 });
   }
 
-  const forwardedFor = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
-  const clientIp = forwardedFor || request.headers.get('x-real-ip') || 'unknown';
-  if (isRateLimited(clientIp, Date.now())) {
-    return Response.json(
-      { error: 'Trop de tentatives. Merci de réessayer dans quelques minutes.' },
-      { status: 429, headers: { 'Retry-After': '600' } },
-    );
-  }
-
   const name = clean(body.name, limits.name).replace(/[\r\n]+/g, ' ');
   const email = clean(body.email, limits.email);
   const company = clean(body.company, limits.company);
@@ -88,6 +103,21 @@ export default async function handler(request: Request) {
 
   if (!name || !emailPattern.test(email) || message.length < 10 || !projectTypes.includes(projectType)) {
     return Response.json({ error: 'Merci de vérifier les informations saisies' }, { status: 400 });
+  }
+
+  const forwardedFor = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+  const clientIp = forwardedFor || request.headers.get('x-real-ip') || 'unknown';
+  try {
+    const rateLimit = await isRateLimited(clientIp);
+    if (rateLimit.limited) {
+      return Response.json(
+        { error: 'Trop de tentatives. Merci de réessayer dans quelques minutes.' },
+        { status: 429, headers: { 'Retry-After': String(rateLimit.retryAfter) } },
+      );
+    }
+  } catch (error) {
+    console.error('Rate limiting partagé indisponible', error);
+    return Response.json({ error: 'Le formulaire est momentanément indisponible' }, { status: 503 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;

@@ -1,4 +1,4 @@
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { navItems } from '../content';
 import { Button } from './Button';
@@ -6,21 +6,6 @@ import { Logo } from './Logo';
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isLight, setIsLight] = useState(false);
-
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem('ds-theme');
-    const light = savedTheme === 'light';
-    setIsLight(light);
-    document.documentElement.dataset.theme = light ? 'light' : 'dark';
-  }, []);
-
-  const toggleTheme = () => {
-    const nextIsLight = !isLight;
-    setIsLight(nextIsLight);
-    document.documentElement.dataset.theme = nextIsLight ? 'light' : 'dark';
-    window.localStorage.setItem('ds-theme', nextIsLight ? 'light' : 'dark');
-  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -31,7 +16,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/90 backdrop-blur-md">
-      <nav className="container-site flex h-[4.5rem] items-center justify-between gap-4" aria-label="Navigation principale">
+      <nav className="container-site flex h-[4.5rem] items-center justify-between gap-6" aria-label="Navigation principale">
         <Logo />
 
         <ul className="hidden items-center gap-8 text-[15px] text-muted md:flex">
@@ -44,21 +29,9 @@ export function Header() {
           ))}
         </ul>
 
-        <div className="ml-auto flex items-center gap-2">
-          <button
-            className="ds-theme-switch"
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isLight ? 'Activer le thème nuit' : 'Activer le thème clair'}
-            title={isLight ? 'Passer en mode nuit' : 'Passer en mode clair'}
-          >
-            {isLight ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
-            <span>{isLight ? 'Nuit' : 'Clair'}</span>
-          </button>
-          <Button href="/contact" className="hidden md:inline-flex">
-            Nous écrire
-          </Button>
-        </div>
+        <Button href="/contact" className="hidden md:inline-flex">
+          Nous écrire
+        </Button>
 
         <button
           className="inline-flex size-11 items-center justify-center rounded-full border border-line md:hidden"

@@ -28,18 +28,41 @@ function SectionLabel({ number, children }: { number: string; children: string }
 }
 
 function HeroVisual() {
+  const orbitServices = [
+    { icon: Code2, label: 'Développement', detail: 'Web · Applications', className: 'ds-core-card ds-core-card-dev' },
+    { icon: Bot, label: 'IA & automatisation', detail: 'Agents · Workflows', className: 'ds-core-card ds-core-card-ai' },
+    { icon: Cloud, label: 'Infrastructure', detail: 'Cloud · DevOps', className: 'ds-core-card ds-core-card-infra' },
+    { icon: LockKeyhole, label: 'Sécurité', detail: 'Protection · Fiabilité', className: 'ds-core-card ds-core-card-security' },
+    { icon: Layers3, label: 'Produits & SaaS', detail: 'Conception · Évolution', className: 'ds-core-card ds-core-card-saas' },
+  ];
+
   return (
-    <div className="ds-hero-visual" aria-label="Illustration d'une interface technique DevStream">
-      <div className="ds-orbit ds-orbit-one" />
-      <div className="ds-orbit ds-orbit-two" />
-      <div className="ds-orb"><span>DS</span><i /></div>
-      <div className="ds-float-card ds-float-top"><span className="ds-pulse" /> SYSTEMS ONLINE <b>99.98%</b></div>
-      <div className="ds-float-card ds-float-bottom"><span className="ds-code-mark">{'{ }'}</span><div><b>Built for what’s next</b><small>Architecture · Product · Engineering</small></div></div>
+    <div className="ds-hero-visual ds-core-visual" aria-label="Noyau technologique DevStream relié à ses cinq expertises">
+      <div className="ds-core-aura" />
+      <div className="ds-core-orbit ds-core-orbit-a" />
+      <div className="ds-core-orbit ds-core-orbit-b" />
+      <div className="ds-core-platform"><i /><i /><i /></div>
+      <div className="ds-core-cube-wrap">
+        <div className="ds-core-cube">
+          <span className="ds-cube-face ds-cube-front">DS</span>
+          <span className="ds-cube-face ds-cube-back" />
+          <span className="ds-cube-face ds-cube-right" />
+          <span className="ds-cube-face ds-cube-left" />
+          <span className="ds-cube-face ds-cube-top" />
+          <span className="ds-cube-face ds-cube-bottom" />
+        </div>
+      </div>
+      {orbitServices.map(({ icon: Icon, label, detail, className }) => (
+        <div className={className} key={label}>
+          <Icon size={19} strokeWidth={1.6} />
+          <div><b>{label}</b><small>{detail}</small></div>
+        </div>
+      ))}
+      <div className="ds-core-caption"><span className="ds-pulse" /> DEVSTREAM DIGITAL CORE <b>BUILT FOR WHAT’S NEXT</b></div>
       <div className="ds-visual-cross ds-cross-a">+</div><div className="ds-visual-cross ds-cross-b">+</div>
     </div>
   );
 }
-
 function ArchitectureCard() {
   return (
     <div className="ds-architecture">

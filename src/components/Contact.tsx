@@ -1,6 +1,6 @@
-import { ArrowRight, Copy } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
-import { company, projectTypes } from '../content';
+import { projectTypes } from '../content';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
@@ -10,7 +10,6 @@ export function Contact() {
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
-  const [copied, setCopied] = useState(false);
   const openedAt = useRef<number | null>(null);
 
   useEffect(() => {
@@ -43,16 +42,6 @@ export function Contact() {
     }
   }
 
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(company.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  }
-
   return (
     <section id="contact" className="container-site grid gap-12 py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:py-24" aria-labelledby="contact-titre">
       <div className="grid content-start gap-6 border-t border-line pt-8">
@@ -64,22 +53,6 @@ export function Contact() {
           Décrivez-nous votre besoin en quelques lignes. Nous revenons vers vous rapidement pour fixer un premier échange,
           gratuit et sans engagement.
         </p>
-        <div className="grid gap-2 rounded-3xl bg-plum-soft p-6">
-          <p className="text-sm text-muted">Vous préférez l’e-mail ?</p>
-          <div className="flex flex-wrap items-center gap-3">
-            <a className="text-lg font-medium text-plum hover:underline" href={`mailto:${company.email}`}>
-              {company.email}
-            </a>
-            <button
-              className="inline-flex items-center gap-1.5 rounded-full border border-plum/20 px-3 py-1 text-sm text-plum hover:bg-paper"
-              type="button"
-              onClick={copyEmail}
-            >
-              <Copy size={14} aria-hidden="true" />
-              {copied ? 'Copiée' : 'Copier'}
-            </button>
-          </div>
-        </div>
       </div>
 
       <form className="relative grid gap-5 rounded-3xl border border-line bg-paper p-6 sm:p-8" onSubmit={handleSubmit}>

@@ -8,10 +8,6 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isLight, setIsLight] = useState(() => document.documentElement.dataset.theme === 'light');
 
-  useEffect(() => {
-    setIsLight(document.documentElement.dataset.theme === 'light');
-  }, []);
-
   const toggleTheme = () => {
     const nextIsLight = !isLight;
     setIsLight(nextIsLight);

@@ -1,12 +1,11 @@
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Bot, Braces, Check, ChevronRight,
-  Cloud, Code2, Cpu, Database, Globe2, Layers3, LockKeyhole, Menu,
-  MonitorSmartphone, MousePointer2, Network, Sparkles, Workflow, Zap,
+  ArrowDown, ArrowRight, ArrowUpRight, Bot, Check, ChevronRight,
+  Cloud, Code2, Database, Globe2, Layers3, LockKeyhole,
+  MonitorSmartphone, Network, Sparkles, Workflow,
 } from 'lucide-react';
 import { useState } from 'react';
-import { company, faq, projects, services, steps } from '../content';
+import { faq, projects, services } from '../content';
 import { Contact } from '../components/Contact';
-import { Faq } from '../components/Faq';
 import './Home.css';
 
 const serviceIcons = [Globe2, Layers3, Workflow, Bot];
